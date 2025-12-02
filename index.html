@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ==================== METADATOS ====================
+         Define información general del sitio y configuración del navegador.
+    ================================================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plaza Independencia - Montevideo, Uruguay. Explora los monumentos emblemáticos, maquetas 3D interactivas y la historia de la plaza más icónica de Uruguay.">
+    <meta name="theme-color" content="#1a2e4a">
+    
+    <!-- TÍTULO DEL SITIO -->
+    <title>Ciudadela</title>
+    
+    <!-- ==================== ESTILOS ====================
+         Vincula el archivo CSS externo.
+         IMPORTANTE: Asegúrate de que styles.css esté en la misma carpeta.
+    ================================================= -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- FUENTES DE GOOGLE (Poppins e Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ==================== HEADER ====================
+         Header fijo con logo/nombre y navegación.
+         Se activa efecto glassmorphism al hacer scroll.
+    ================================================= -->
+    <header id="header" class="header">
+        <div class="header-container">
+            <!-- Logo/Nombre del sitio -->
+            <div class="header-logo">
+                <img src="/assets/icono-ciudadela.png" alt="Logo Ciudadela" class="logo-icon">
+                <h1>Ciudadela</h1>
+            </div>
+            
+            <!-- Navegación (se oculta en móvil) -->
+            <nav class="header-nav desktop-nav">
+                <ul>
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#edificios" class="nav-link">Edificios</a></li>
+                    <li><a href="#maquetas" class="nav-link">Maquetas 3D</a></li>
+                    <li><a href="#info" class="nav-link">Información</a></li>
+                    <li><a href="#tour" class="nav-link">Tour 360°</a></li>
+                    <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Botón hamburguesa para móvil -->
+            <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+        
+        <!-- Menú móvil (se muestra solo en dispositivos pequeños) -->
+        <nav id="mobile-menu" class="mobile-menu">
+            <ul>
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#edificios" class="nav-link">Edificios</a></li>
+                <li><a href="#sliders" class="nav-link">Sliders</a></li>
+                <li><a href="#maquetas" class="nav-link">Maquetas 3D</a></li>
+                <li><a href="#info" class="nav-link">Información</a></li>
+                <li><a href="#tour" class="nav-link">Tour 360°</a></li>
+                <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==================== HERO SECTION ====================
+         Sección de inicio con imagen de fondo, título y cita.
+         TODO: REEMPLAZA LA IMAGEN EN "background-image" en styles.css sección .hero
+    ================================================= -->
+    <section id="inicio" class="hero">
+        <img src="/assets/hero-imagen.jpg" alt="Imagen Ciudadela" class="hero-img">
+        <!-- Overlay oscuro para mejorar contraste -->
+        <div class="hero-overlay"></div>
+        
+        <!-- Contenido del hero -->
+        <div class="hero-content">
+            <div class="hero-text fade-in-up">
+                <h2 class="hero-title">Ciudadela</h2>
+                <p class="hero-subtitle">Tour a través del tiempo</p>
+                <blockquote class="hero-quote">
+                    "Esta plaza es el testigo silencioso de nuestra historia, donde cada piedra cuenta la independencia y la dignidad de un pueblo."
+                    <footer>— José Gervasio Artigas</footer>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN EDIFICIOS ====================
+         Línea de tiempo horizontal con iconos de edificios.
+         Al hacer clic en un edificio: aparece carrusel + información.
+    ================================================= -->
+    <section id="edificios" class="buildings">
+        <div class="container">
+            <h2 class="section-title">Edificios Emblemáticos</h2>
+            <section id="edificios" class="buildings">
+            <!-- LÍNEA DE TIEMPO con iconos clickeables -->
+            <div class="timeline">
+                <!-- PUERTA -->
+                <div class="timeline-item" data-building="puerta">
+                    <div class="timeline-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <!-- Ícono de puerta -->
+                            <rect x="10" y="8" width="20" height="24" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="20" y1="8" x2="20" y2="32" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="28" cy="20" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p class="timeline-label">Puerta Ciudadela</p>
+                </div>
+                <!-- TEATRO -->
+                <div class="timeline-item" data-building="teatro">
+                    <div class="timeline-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <!-- Ícono de teatro -->
+                            <path d="M8 15 L12 12 L28 12 L32 15 L32 28 L8 28 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="16" cy="20" r="2" fill="currentColor"/>
+                            <circle cx="24" cy="20" r="2" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <p class="timeline-label">Teatro Solís</p>
+                </div>
+                <!-- TORRE -->
+                <div class="timeline-item" data-building="torre">
+                    <div class="timeline-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <!-- Ícono de torre -->
+                            <rect x="15" y="8" width="10" height="26" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="12,8 20,2 28,8" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="12" y1="18" x2="28" y2="18" stroke="currentColor" stroke-width="1"/>
+                            <line x1="12" y1="26" x2="28" y2="26" stroke="currentColor" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <p class="timeline-label">Torre Ejecutiva</p>
+                </div>
+                <!-- PALACIO -->
+                <div class="timeline-item" data-building="palacio">
+                    <div class="timeline-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <!-- Ícono de palacio (estructura simple) -->
+                            <rect x="5" y="12" width="30" height="20" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="10" y1="12" x2="10" y2="32" stroke="currentColor" stroke-width="2"/>
+                            <line x1="20" y1="12" x2="20" y2="32" stroke="currentColor" stroke-width="2"/>
+                            <line x1="30" y1="12" x2="30" y2="32" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="8,12 20,5 32,12" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <p class="timeline-label">Palacio Salvo</p>
+                </div>
+                <!-- ESTATUA -->
+                <div class="timeline-item" data-building="estatua">
+                    <div class="timeline-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <!-- Ícono de estatua -->
+                            <circle cx="20" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <rect x="17" y="16" width="6" height="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="14" y1="18" x2="10" y2="26" stroke="currentColor" stroke-width="2"/>
+                            <line x1="26" y1="18" x2="30" y2="26" stroke="currentColor" stroke-width="2"/>
+                            <line x1="17" y1="28" x2="15" y2="34" stroke="currentColor" stroke-width="2"/>
+                            <line x1="23" y1="28" x2="25" y2="34" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <p class="timeline-label">Monumento Artigas</p>
+                </div>
+                <!-- HOTEL -->
+                <div class="timeline-item" data-building="hotel">
+                    <div class="timeline-icon">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <!-- Ícono de hotel -->
+                            <rect x="6" y="10" width="28" height="24" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="13" cy="16" r="2" fill="currentColor"/>
+                            <circle cx="27" cy="16" r="2" fill="currentColor"/>
+                            <circle cx="13" cy="24" r="2" fill="currentColor"/>
+                            <circle cx="27" cy="24" r="2" fill="currentColor"/>
+                            <line x1="6" y1="30" x2="34" y2="30" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <p class="timeline-label">Hotel Radisson</p>
+                </div>
+            </div>
+
+            <!-- PANEL DE DETALLES (aparece al hacer clic en un edificio) -->
+            <div id="building-details" class="building-details hidden">
+    
+                <div class="container-comparador">
+                    <div class="img-comp-container">
+                        <div class="img-comp-img">
+                            <img id="timeline-img-after" src="/assets/plaza-independencia-building-1.jpg" alt="Después">
+                        </div>
+                        
+                        <div class="img-comp-overlay" id="timeline-overlay">
+                            <img id="timeline-img-before" src="/assets/plaza-independencia-building-2.jpg" alt="Antes">
+                        </div>
+
+                        <input type="range" min="0" max="100" value="50" class="slider" id="timeline-slider" oninput="moveSliderTimeline()">
+                        
+                        <div class="slider-button" id="timeline-button"></div>
+                    </div>
+                </div>
+                <div class="building-info">
+                    <h3 id="building-title" class="building-title">Nombre del Edificio</h3>
+                    <p id="building-year" class="building-year">Año: 1900</p>
+                    <p id="building-description" class="building-description">Descripción del edificio...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-------------- COMPARADORES --------------->
+        <h3 class="facts-title">Comparativa Temporal</h3>
+        <div class="container-comparador">
+            <div class="img-comp-container">
+                <div class="img-comp-img">
+                    <img src="/assets/ciudadela/0.png" alt="Después">
+                </div>
+                
+                <div class="img-comp-overlay" id="static-overlay">
+                    <img src="/assets/ciudadela/0.jpg" alt="Antes">
+                </div>
+
+                <input type="range" min="0" max="100" value="50" class="slider" id="static-slider" oninput="moveSliderStatic()">
+                
+                <div class="slider-button" id="static-button"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN MAQUETAS 3D ====================
+         Tres tarjetas con modelos Sketchfab incrustados.
+         TODO: REEMPLAZA LOS iframes CON TUS PROPIOS MODELOS
+         Ve a sketchfab.com, busca un modelo, haz clic en "Embed" y copia el iframe.
+    ================================================= -->
+    <section id="maquetas" class="models-section">
+        <div class="container">
+            <h2 class="section-title">Maquetas 3D Interactivas</h2>
+            <p class="section-description">Explora la historia de la Plaza Independencia a través de modelos tridimensionales interactivos.</p>
+            
+            <div class="models-grid">
+                <!-- MODELO 1: LA CIUDADELA -->
+                <div class="model-card fade-in">
+                    <div class="model-iframe-wrapper">
+                        <div class="sketchfab-embed-wrapper"> <iframe title="Modelado ciudadela" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share height="5480px" src="https://sketchfab.com/models/041f489c0948459694ba3ee6d170a38b/embed"> </iframe> <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;"></div>
+                    </div>
+                    <h3 class="model-title">La Ciudadela</h3>
+                    <p class="model-description">Fortaleza colonial del siglo XVIII con sus murallas y torres de vigilancia. Este modelo interactivo te permite explorar la estructura original que protegía el puerto de Montevideo.</p>
+                </div>
+
+                <!-- MODELO 2: PLAZA INDEPENDENCIA MODERNA -->
+                <div class="model-card fade-in">
+                    <div class="model-iframe-wrapper">
+                        <div class="sketchfab-embed-wrapper"> <iframe title="Modelado ciudad vieja" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/cdcba45a2752455d899a717e2e6d1e17/embed"> </iframe></div>
+                    </div>
+                    <h3 class="model-title">Plaza Independencia Moderna</h3>
+                    <p class="model-description">La plaza contemporánea con sus edificios emblemáticos, jardines y la estatua de Artigas. Visualiza cómo se distribuyen los espacios y monumentos en la actualidad.</p>
+                </div>
+
+                <!-- MODELO 3: SUPERPOSICIÓN -->
+                <div class="model-card fade-in">
+                    <div class="model-iframe-wrapper">
+                        <div class="sketchfab-embed-wrapper"> <iframe title="Modelado superupuesto" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share width="645" height="491" src="https://sketchfab.com/models/5ea0eed567a34402b3d2dd32a62ceca0/embed"> </iframe> <p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;"></div>
+                    </div>
+                    <h3 class="model-title">Superposición: Pasado y Presente</h3>
+                    <p class="model-description">Visualice cómo la plaza moderna se construyó sobre la antigua ciudadela. Este modelo muestra la evolución urbana y la transformación del espacio a lo largo de los siglos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN INFORMACIÓN ESENCIAL ====================
+         Cuatro tarjetas informativas con iconos.
+    ================================================= -->
+    <section id="info" class="info-section">
+        <div class="container">
+            <h2 class="section-title">Información Esencial</h2>
+            
+            <div class="info-grid">
+                <!-- UBICACIÓN -->
+                <div class="info-card fade-in">
+                    <div class="info-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <path d="M24 8 C28 12 32 18 32 24 C32 30 28 36 24 36 C20 36 16 30 16 24 C16 18 20 12 24 8 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="24" cy="24" r="4" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="info-title">Ubicación</h3>
+                    <p class="info-text">Se ubicaba donde hoy está Plaza Independencia; su posición original está señalada actualmente por el monolito que recuerda la histórica Puerta de la Ciudadela.</p>
+                </div>
+
+                <!-- PALACIO SALVO -->
+                <div class="info-card fade-in">
+                    <div class="info-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <rect x="8" y="10" width="32" height="28" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <polygon points="8,10 24,3 40,10" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="14" y1="10" x2="14" y2="38" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="24" y1="10" x2="24" y2="38" stroke="currentColor" stroke-width="1.5"/>
+                            <line x1="34" y1="10" x2="34" y2="38" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="info-title">Origen y función</h3>
+                    <p class="info-text">La Ciudadela, construida por los españoles en el siglo XVIII, era la entrada principal a Montevideo amurallado, controlando accesos mediante puente levadizo.</p>
+                </div>
+
+                <!-- LUGAR DE ENCUENTRO -->
+                <div class="info-card fade-in">
+                    <div class="info-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <rect x="10" y="18" width="28" height="16" stroke="currentColor" stroke-width="2"/>
+                        <line x1="10" y1="26" x2="38" y2="26" stroke="currentColor" stroke-width="2"/>
+                        <path d="M14 34 L20 28 L26 34 L32 28" stroke="currentColor" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <h3 class="info-title">Fin de la Ciudadela</h3>
+                    <p class="info-text">Entre 1829 y 1833 fue demolida para permitir la expansión urbana, simbolizando el paso de una ciudad fortificada a una ciudad abierta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN TOUR VIRTUAL 360° ====================
+         Sección a ancho completo con iframe del tour.
+         TODO: REEMPLAZA EL iframe CON TU CÓDIGO DE MARZIPANO O TU TOUR
+    ================================================= -->
+    <section id="tour" class="tour-section">
+        <div class="tour-container">
+            <!-- IFRAME DEL TOUR 360° -->
+            <!-- 
+            INSTRUCCIONES PARA REEMPLAZAR:
+            
+            OPCIÓN 1 - Usar Marzipano:
+            1. Ve a marzipano.net
+            2. Crea tu tour 360°
+            3. Ve a "Publish" y copia el código iframe
+            4. Reemplaza el siguiente HTML con ese código
+            
+            OPCIÓN 2 - Usar un servicio en la nube:
+            1. Sube tu tour a Marzipano, Kuula u otro servicio
+            2. Obtén el iframe embed
+            3. Reemplaza el siguiente código
+            
+            IMPORTANTE: Asegúrate de que el iframe tenga:
+            - width="100%" y height="100%"
+            - allow="fullscreen"
+            -->
+            <div class="tour-iframe-wrapper">
+                <iframe 
+                    title="Tour Virtual 360° Plaza Independencia"
+                    style="width:100%; height:100%; border:none;" 
+                    src="https://gaanazarenaa-ops.github.io/RX-CIUDADELA/" 
+                    allow="fullscreen; accelerometer; autoplay; camera; gyroscope; magnetometer; microphone; payment; usb"
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+        <!-- BOTÓN PARA VER TOUR EN PANTALLA COMPLETA -->
+        <div class="tour-button-wrapper">
+            <a href="https://gaanazarenaa-ops.github.io/RX-CIUDADELA/" id="full-tour-button" class="btn btn-primary">
+                Ver Tour Virtual
+            </a>
+        </div>
+    </section>
+
+    <!-- ==================== SECCIÓN NOSOTROS ====================
+         Tarjetas con foto en círculo y nombre de integrantes.
+    ================================================= -->
+    <section id="nosotros" class="team-section">
+        <div class="container">
+            <h2 class="section-title">Nosotros</h2>
+            <p class="section-description">Conoce al equipo detrás de este proyecto dedicado a preservar y compartir la historia de Plaza Independencia.</p>
+            
+            <div class="team-grid">
+                <!-- INTEGRANTE 1 -->
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <img src="/assets/integrantes/rossina.jpg" alt="Rossina Barrios">
+                    </div>
+                    <h3 class="team-name">Rossina Barrios</h3>
+                </div>
+
+                <!-- INTEGRANTE 2 -->
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <img src="/assets/integrantes/rocco.jpg" alt="Rocco Bello">
+                    </div>
+                    <h3 class="team-name">Rocco Bello</h3>
+                </div>
+
+                <!-- INTEGRANTE 3 -->
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <img src="/assets/integrantes/nina.jpg" alt="Nina Fabre">
+                    </div>
+                    <h3 class="team-name">Nina Fabre</h3>
+                </div>
+
+                <!-- INTEGRANTE 4 -->
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <img src="/assets/integrantes/sinara.jpg" alt="Sinara Innella">
+                    </div>
+                    <h3 class="team-name">Sinara Innella</h3>
+                </div>
+
+                <!-- INTEGRANTE 5 -->
+                <div class="team-card fade-in">
+                    <div class="team-photo">
+                        <img src="/assets/integrantes/naza.png" alt="Nazarena Gómez">
+                    </div>
+                    <h3 class="team-name">Nazarena Gómez</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ====================
+         Pie de página con información de derechos.
+    ================================================= -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">© 2025 Plaza Independencia — Montevideo, Uruguay</p>
+        </div>
+    </footer>
+
+    <!-- ==================== SCRIPTS ====================
+         Vincula el archivo JavaScript externo.
+         IMPORTANTE: Asegúrate de que script.js esté en la misma carpeta.
+    ================================================= -->
+    <script src="script.js"></script>
+</body>
+</html>
